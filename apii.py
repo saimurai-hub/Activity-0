@@ -1,3 +1,4 @@
+#Imports
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_restful import Resource, Api, reqparse, fields, marshal_with, abort
@@ -32,7 +33,7 @@ user_args.add_argument('breed', type=str, required=True, help="Breed cannot be b
 user_args.add_argument('color', type=str, required=True, help="Color cannot be blank and must be a text")
 user_args.add_argument('age', type=int, required=True, help="Age cannot be blank and must be an integer")
 
-
+#UserFields
 userFields = {
     'id': fields.Integer,
     'name': fields.String,
@@ -98,7 +99,7 @@ class Cats(Resource):
         users = CatTypesModel.query.all()
         return users
 
-#Endpoints
+#Endpoints found here
 api.add_resource(Cat, '/api/cats/')
 api.add_resource(Cats, '/api/cats/<int:id>')
 
